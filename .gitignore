@@ -1,0 +1,6 @@
+node_modules
+dist
+.env
+.vercel
+# file chứa chuỗi kết nối database, không được đẩy lên git
+ls
