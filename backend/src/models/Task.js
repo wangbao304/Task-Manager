@@ -6,9 +6,9 @@ const taskSchema = new mongoose.Schema(
     description: { type: String, default: "" },
     status: { type: String, enum: ["todo", "doing", "done"], default: "todo" },
     dueDate: { type: Date, default: null },
-    hasDueDate: { type: Boolean, default: false }, // dùng để sắp xếp: việc không có hạn nằm cuối
-    deleted: { type: Boolean, default: false }, // true = đang nằm trong thùng rác
-    user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true }, // người tạo
+    hasDueDate: { type: Boolean, default: false }, // dung de sap xep: viec khong co thoi han sap xep cuoi cung
+    deleted: { type: Boolean, default: false }, // true: thung rac
+    user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
   },
   { timestamps: true }
 );

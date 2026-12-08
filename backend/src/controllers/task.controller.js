@@ -12,7 +12,6 @@ function getTaskData(body) {
   };
 }
 
-// GET /api/tasks?status=todo&dueFrom=2026-01-01&dueTo=2026-12-31&page=1&limit=10
 async function getTasks(req, res, next) {
   try {
     const result = await taskService.getTasks(req.user.id, req.query);
@@ -22,7 +21,6 @@ async function getTasks(req, res, next) {
   }
 }
 
-// GET /api/tasks/:id
 async function getTask(req, res, next) {
   try {
     const task = await taskService.getTask(req.user.id, req.params.id);
@@ -34,7 +32,6 @@ async function getTask(req, res, next) {
   }
 }
 
-// POST /api/tasks
 async function createTask(req, res, next) {
   try {
     const data = getTaskData(req.body || {});
@@ -50,7 +47,6 @@ async function createTask(req, res, next) {
   }
 }
 
-// PATCH /api/tasks/:id
 async function updateTask(req, res, next) {
   try {
     const data = getTaskData(req.body || {});
@@ -68,7 +64,7 @@ async function updateTask(req, res, next) {
   }
 }
 
-// DELETE /api/tasks/:id  - chuyển vào thùng rác
+// chuyen vao thung rac
 async function deleteTask(req, res, next) {
   try {
     const task = await taskService.deleteTask(req.user.id, req.params.id);
@@ -80,7 +76,7 @@ async function deleteTask(req, res, next) {
   }
 }
 
-// PATCH /api/tasks/:id/restore  - khôi phục từ thùng rác
+// khoi phuc tu thung rac
 async function restoreTask(req, res, next) {
   try {
     const task = await taskService.restoreTask(req.user.id, req.params.id);
@@ -92,7 +88,7 @@ async function restoreTask(req, res, next) {
   }
 }
 
-// DELETE /api/tasks/:id/permanent  - xoá vĩnh viễn
+// xoa vv
 async function destroyTask(req, res, next) {
   try {
     const task = await taskService.destroyTask(req.user.id, req.params.id);
@@ -104,11 +100,11 @@ async function destroyTask(req, res, next) {
   }
 }
 
-// GET /api/tasks/counts?today=2026-12-08  - số việc cho từng mục ở sidebar
+// so trang
 async function countTasks(req, res, next) {
   try {
     let today = String(req.query.today || "").slice(0, 10);
-    // Không gửi hoặc gửi sai ngày thì dùng ngày của server
+    // khong gui hoac gui sai thi dung ngay cua server
     if (!today || isNaN(new Date(today).getTime())) today = new Date().toISOString().slice(0, 10);
 
     const counts = await taskService.countTasks(req.user.id, today);

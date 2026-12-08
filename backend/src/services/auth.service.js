@@ -2,12 +2,12 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
-// Tạo token chứa id và email của user, hết hạn sau 1 ngày
+// Tao token chua id va email cua user, het han sau 1 ngay
 function createToken(user) {
   return jwt.sign({ id: user._id, email: user.email }, process.env.JWT_SECRET, { expiresIn: "1d" });
 }
 
-// Kết quả trả về cho client: token + thông tin user (không có mật khẩu)
+// tra ket qua tk mk khi tra token
 function createResult(user) {
   return {
     token: createToken(user),
@@ -15,7 +15,7 @@ function createResult(user) {
   };
 }
 
-// Trả về { token, user }, hoặc null nếu email đã có người dùng
+// tra tk mk neu da co nguoi dung
 async function register(email, password) {
   const exists = await User.findOne({ email: email });
   if (exists) return null;
@@ -25,7 +25,7 @@ async function register(email, password) {
   return createResult(user);
 }
 
-// Trả về { token, user }, hoặc null nếu sai email / mật khẩu
+// Tra ve { token, user } hoac null sai mk email
 async function login(email, password) {
   const user = await User.findOne({ email: email });
   if (!user) return null;
@@ -36,7 +36,7 @@ async function login(email, password) {
   return createResult(user);
 }
 
-// Lấy thông tin user theo id (bỏ trường password)
+// lay thong tin user theo id
 async function getMe(userId) {
   return User.findById(userId).select("-password");
 }

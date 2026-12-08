@@ -1,6 +1,5 @@
 const authService = require("../services/auth.service");
 
-// POST /api/auth/register
 async function register(req, res, next) {
   try {
     const body = req.body || {};
@@ -20,7 +19,6 @@ async function register(req, res, next) {
   }
 }
 
-// POST /api/auth/login
 async function login(req, res, next) {
   try {
     const body = req.body || {};
@@ -38,10 +36,10 @@ async function login(req, res, next) {
   }
 }
 
-// GET /api/auth/me  (cần token) - xem thông tin tài khoản đang đăng nhập
+// tra thong tin tk = token
 async function getMe(req, res, next) {
   try {
-    // req.user được middleware auth lấy ra từ token
+    // req.user đuoc middleware auth lay ra tu token
     const user = await authService.getMe(req.user.id);
     if (!user) return res.status(404).json({ message: "Không tìm thấy tài khoản." });
 
