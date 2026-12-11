@@ -4,3 +4,5 @@ dist
 .vercel
 # file chứa chuỗi kết nối database, không được đẩy lên git
 ls
+# ghi chú cá nhân, không đẩy lên git
+GHI_CHU_PHONG_VAN.md
