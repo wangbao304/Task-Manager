@@ -1,7 +1,9 @@
 import { STATUS } from "../constants";
 import { formatDate, isOverdue, isToday } from "../utils/date";
+import Icon from "./Icon";
 
-// Một dòng công việc. inTrash = true thì hiện nút Khôi phục / Xoá vĩnh viễn
+// Một dòng công việc, chia 5 cột: ô tích | tên | trạng thái | hạn chót | thao tác
+// inTrash = true thì nút thao tác là Khôi phục / Xoá vĩnh viễn
 export default function TaskRow({ task, inTrash, onToggle, onEdit, onDelete, onRestore, onDestroy }) {
   const done = task.status === "done";
   const overdue = isOverdue(task);
@@ -15,43 +17,52 @@ export default function TaskRow({ task, inTrash, onToggle, onEdit, onDelete, onR
   }
 
   // Màu ngày: quá hạn = đỏ, hôm nay = xanh
-  let dueClass = "due";
-  if (overdue) dueClass = "due overdue";
-  else if (isToday(task)) dueClass = "due today";
+  let dueClass = "col-due due";
+  if (overdue) dueClass = "col-due due overdue";
+  else if (isToday(task)) dueClass = "col-due due today";
 
   return (
     <li className={done ? "task-row done" : "task-row"}>
-      <div className="task-main">
-        <input
-          type="checkbox"
-          className="checkbox"
-          aria-label="Đánh dấu hoàn thành"
-          checked={done}
-          disabled={inTrash}
-          onChange={() => onToggle(task)}
-        />
-        <div className="task-text">
-          <span className="task-title">{task.title}</span>
-          {task.description && <span className="task-desc">{task.description}</span>}
-        </div>
+      <input
+        type="checkbox"
+        className="checkbox col-check"
+        aria-label="Đánh dấu hoàn thành"
+        checked={done}
+        disabled={inTrash}
+        onChange={() => onToggle(task)}
+      />
+
+      <div className="col-title task-text">
+        <span className="task-title">{task.title}</span>
+        {task.description && <span className="task-desc">{task.description}</span>}
       </div>
 
-      <div className="task-meta">
+      <div className="col-status">
         <span className={badgeClass}>{badgeText}</span>
-        <span className={dueClass}>{formatDate(task.dueDate)}</span>
-        <div className="task-actions">
-          {inTrash ? (
-            <>
-              <button className="btn-link" onClick={() => onRestore(task)}>Khôi phục</button>
-              <button className="btn-link danger" onClick={() => onDestroy(task)}>Xoá vĩnh viễn</button>
-            </>
-          ) : (
-            <>
-              <button className="btn-link" onClick={() => onEdit(task)}>Sửa</button>
-              <button className="btn-link danger" onClick={() => onDelete(task)}>Xoá</button>
-            </>
-          )}
-        </div>
+      </div>
+
+      <span className={dueClass}>{formatDate(task.dueDate)}</span>
+
+      <div className="col-actions">
+        {inTrash ? (
+          <>
+            <button className="icon-btn" title="Khôi phục" aria-label="Khôi phục" onClick={() => onRestore(task)}>
+              <Icon name="restore_from_trash" />
+            </button>
+            <button className="icon-btn danger" title="Xoá vĩnh viễn" aria-label="Xoá vĩnh viễn" onClick={() => onDestroy(task)}>
+              <Icon name="delete_forever" />
+            </button>
+          </>
+        ) : (
+          <>
+            <button className="icon-btn" title="Sửa" aria-label="Sửa" onClick={() => onEdit(task)}>
+              <Icon name="edit" />
+            </button>
+            <button className="icon-btn danger" title="Xoá" aria-label="Xoá" onClick={() => onDelete(task)}>
+              <Icon name="delete" />
+            </button>
+          </>
+        )}
       </div>
     </li>
   );

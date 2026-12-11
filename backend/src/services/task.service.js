@@ -76,7 +76,7 @@ async function destroyTask(userId, id) {
   return Task.findOneAndDelete({ _id: id, user: userId, deleted: true });
 }
 
-// Đếm số việc cho từng mục ở sidebar. today: ngày hôm nay của người dùng ("2026-12-08")
+// Đếm số việc cho từng mục
 async function countTasks(userId, today) {
   const start = new Date(today); // 00:00 hôm nay
   const end = new Date(today + "T23:59:59Z"); // hết hôm nay

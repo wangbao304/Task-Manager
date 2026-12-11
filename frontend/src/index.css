@@ -36,6 +36,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Nền trang quản lý: dải xanh phía trên + 2 vệt màu ở góc + lưới chấm nhỏ.
+   Đặt cố định phủ cả màn hình, nằm sau mọi nội dung (z-index: -1) */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(180deg, #d4e4f7 0, transparent 220px),
+    radial-gradient(circle at 0% 100%, #dce8f6 0, transparent 40%),
+    radial-gradient(circle at 100% 30%, #e4ecf6 0, transparent 35%),
+    radial-gradient(#c9cfda 1px, transparent 1px);
+  background-size: auto, auto, auto, 22px 22px;
+}
+
 h1, h2, h3 { font-family: var(--font-heading); margin: 0; }
 
 /* Icon Material Symbols */
@@ -102,14 +117,27 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 0 0 1px var(--primary);
 }
 
+/* Ô tích tự vẽ: viền xám, tích vào thì nền xanh + dấu ✓ trắng */
 .checkbox {
+  appearance: none;
   width: 20px;
   height: 20px;
   margin: 0;
-  accent-color: var(--primary);
+  padding: 0;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: var(--card) center / 14px no-repeat;
   cursor: pointer;
   flex-shrink: 0;
+  transition: background-color 0.1s, border-color 0.1s;
 }
+.checkbox:hover { border-color: var(--primary); }
+.checkbox:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.checkbox:disabled { cursor: default; opacity: 0.5; }
 
 .muted { color: var(--text-muted); }
 .error { color: var(--error); margin: 0; }
@@ -240,12 +268,17 @@ input:focus, select:focus, textarea:focus {
 
 /* Danh sách công việc */
 .task-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.task-row {
-  display: flex;
+/* Mỗi dòng chia 5 cột cố định: ô tích | tên | trạng thái | hạn chót | thao tác.
+   Dòng tiêu đề (.task-head) dùng đúng cách chia này nên các cột luôn thẳng hàng */
+.task-row,
+.task-head {
+  display: grid;
+  grid-template-columns: 20px 1fr 110px 96px 72px;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   padding: 12px;
+}
+.task-row {
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--card);
@@ -254,23 +287,44 @@ input:focus, select:focus, textarea:focus {
 .task-row:hover { background: var(--surface-low); }
 .task-row.done { background: var(--surface-low); }
 
-.task-main { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 0; }
-.task-main .checkbox { margin-top: 1px; }
+.task-head {
+  padding-top: 0;
+  padding-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .task-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .task-title { font-family: var(--font-heading); font-size: 16px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere; }
 .task-row.done .task-title { text-decoration: line-through; color: var(--text-muted); }
 .task-desc { color: var(--text-muted); overflow-wrap: anywhere; }
 
-.task-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; flex-shrink: 0; }
-.task-actions { display: flex; gap: 8px; }
+.col-actions { display: flex; justify-content: flex-end; gap: 4px; }
 
-.badge { padding: 4px 8px; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 500; }
+/* Nút chỉ có icon (Sửa, Xoá...). Di chuột vào sẽ hiện chữ nhờ thuộc tính title */
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+.icon-btn .icon { font-size: 20px; }
+.icon-btn:hover { background: var(--secondary-bg); color: var(--primary); }
+.icon-btn.danger:hover { background: var(--error-bg); color: var(--error); }
+
+.badge { display: inline-block; min-width: 92px; text-align: center; padding: 4px 8px; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 500; }
 .badge.todo { background: var(--surface); color: var(--text-muted); }
 .badge.doing { background: var(--secondary-bg); color: var(--secondary-text); }
 .badge.done { background: var(--success-bg); color: var(--success-text); }
 .badge.overdue { background: var(--error-bg); color: var(--error-text); }
 
-.due { font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); min-width: 82px; }
+.due { font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); }
 .due.today { color: var(--primary); }
 .due.overdue { color: var(--error); }
 
@@ -339,8 +393,10 @@ input:focus, select:focus, textarea:focus {
   .card { padding: 16px; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; gap: 16px; }
   .tab { white-space: nowrap; }
-  .task-row { flex-direction: column; align-items: stretch; }
-  .task-meta { padding-left: 32px; }
+  .task-head { display: none; }
+  .task-row { grid-template-columns: 20px auto auto 1fr; row-gap: 8px; }
+  .col-title { grid-column: 2 / 5; }
+  .col-status { grid-column: 2; }
   .filters { flex-direction: column; align-items: flex-start; }
   .form-row { flex-direction: column; }
 }

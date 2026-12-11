@@ -168,6 +168,9 @@ export default function Tasks({ onLogout }) {
 
   return (
     <div className="layout">
+      {/* Nền trang trí phía sau, chỉ có ở trang quản lý */}
+      <div className="page-bg" />
+
       <Sidebar active={activeView} counts={counts} onSelect={selectView} />
 
       <main className="main">
@@ -244,6 +247,14 @@ export default function Tasks({ onLogout }) {
             <p className="empty">{inTrash ? "Thùng rác trống." : "Không có công việc nào."}</p>
           ) : (
             <ul className="task-list">
+              {/* Dòng tiêu đề cột, cùng cách chia cột với TaskRow */}
+              <li className="task-head" aria-hidden="true">
+                <span />
+                <span>Công việc</span>
+                <span>Trạng thái</span>
+                <span>Hạn chót</span>
+                <span className="col-actions">Thao tác</span>
+              </li>
               {tasks.map((task) => (
                 <TaskRow
                   key={task._id}
