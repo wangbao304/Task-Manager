@@ -183,8 +183,8 @@ export default function Tasks({ onLogout }) {
 
           <div className="header-actions">
             <div className="user-pill">
-              <span className="muted">{email}</span>
-              <span className="dot">·</span>
+              {email && <span className="muted user-email">{email}</span>}
+              {email && <span className="dot">·</span>}
               <button className="btn-link" onClick={onLogout}>Đăng xuất</button>
             </div>
             {!inTrash && (
