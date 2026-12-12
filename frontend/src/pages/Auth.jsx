@@ -29,7 +29,7 @@ export default function Auth({ onLogin }) {
     <form className="card auth" onSubmit={handleSubmit}>
       <div className="brand">
         <span className="brand-icon"><Icon name="check" /></span>
-        <span className="brand-name">Công việc</span>
+        <span className="brand-name">Task Manager</span>
       </div>
 
       <h2>{isLogin ? "Đăng nhập" : "Đăng ký"}</h2>
