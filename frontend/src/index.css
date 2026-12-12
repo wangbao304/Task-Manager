@@ -266,6 +266,21 @@ input:focus, select:focus, textarea:focus {
 .tab:hover { color: var(--text); }
 .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
 
+/* Tab "Quá hạn": chữ đỏ + số đếm nền đỏ để dễ chú ý */
+.tab-overdue { color: var(--error); display: inline-flex; align-items: center; gap: 6px; }
+.tab-overdue:hover { color: var(--error-text); }
+.tab-overdue.active { color: var(--error); border-bottom-color: var(--error); }
+.tab-count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--error);
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
 /* Bộ lọc */
 .filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -294,6 +309,9 @@ input:focus, select:focus, textarea:focus {
 }
 .task-row:hover { background: var(--surface-low); }
 .task-row.done { background: var(--surface-low); }
+/* Việc quá hạn: viền trái đỏ đậm + nền hồng nhạt */
+.task-row.overdue { background: #fff6f5; border-color: #f2c4bf; box-shadow: inset 4px 0 0 var(--error); }
+.task-row.overdue:hover { background: #ffeeec; }
 
 .task-head {
   padding-top: 0;

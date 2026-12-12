@@ -53,7 +53,8 @@ export default function Tasks({ onLogout, showToday }) {
     params.set("limit", limit);
     params.set("sort", sort);
     if (inTrash) params.set("trash", "true");
-    if (status) params.set("status", status);
+    // Tab "Quá hạn" không phải trạng thái lưu trong database, nên gửi riêng ở dưới
+    if (status && status !== "overdue") params.set("status", status);
 
     // Đổi lựa chọn "Hạn chót" thành khoảng ngày
     if (due === "overdue") {
@@ -71,6 +72,13 @@ export default function Tasks({ onLogout, showToday }) {
     if (due === "custom") {
       if (dueFrom) params.set("dueFrom", dueFrom);
       if (dueTo) params.set("dueTo", dueTo);
+    }
+
+    // Tab "Quá hạn": việc chưa xong, hạn chót trước hôm nay
+    if (status === "overdue") {
+      params.set("overdue", "true");
+      const yesterday = addDays(-1);
+      if (!params.get("dueTo") || params.get("dueTo") > yesterday) params.set("dueTo", yesterday);
     }
 
     api("/tasks?" + params.toString())
@@ -144,11 +152,23 @@ export default function Tasks({ onLogout, showToday }) {
       loadTasks();
     } catch (err) {
       setError(err.message);
+      loadTasks();
     }
   }
 
+  // Tích / bỏ tích: đổi trên màn hình ngay, không đợi server trả lời
+  // Sau đó mới gửi lên server; lỗi thì loadTasks() sẽ đưa về đúng dữ liệu thật
   function toggleDone(task) {
     const newStatus = task.status === "done" ? "todo" : "done";
+
+    const newTasks = tasks.map((item) => {
+      if (item._id !== task._id) return item;
+      const copy = Object.assign({}, item); // tạo bản sao rồi mới sửa, không sửa trực tiếp state
+      copy.status = newStatus;
+      return copy;
+    });
+    setTasks(newTasks);
+
     runAction(api("/tasks/" + task._id, { method: "PATCH", body: { status: newStatus } }));
   }
 
@@ -211,6 +231,14 @@ export default function Tasks({ onLogout, showToday }) {
                 {STATUS[key]}
               </button>
             ))}
+            {/* Tab màu đỏ để dễ chú ý, kèm số việc quá hạn */}
+            <button
+              className={status === "overdue" ? "tab tab-overdue active" : "tab tab-overdue"}
+              onClick={() => changeStatus("overdue")}
+            >
+              Quá hạn
+              {counts && counts.overdue > 0 && <span className="tab-count">{counts.overdue}</span>}
+            </button>
           </div>
 
           {/* Hạn chót + sắp xếp */}

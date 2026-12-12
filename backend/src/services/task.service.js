@@ -31,11 +31,16 @@ async function getTasks(userId, query) {
   if (query.sort === "newest") sort = { createdAt: -1 };
   if (query.sort === "title") sort = { title: 1 };
 
-  const tasks = await Task.find(filter)
+  // .exec() cho 2 câu truy vấn chạy cùng lúc, rồi mới await lấy kết quả
+  // (await từng câu thì câu sau phải đợi câu trước xong -> chậm gấp đôi)
+  const tasksQuery = Task.find(filter)
     .sort(sort)
     .skip((page - 1) * limit)
-    .limit(limit);
-  const total = await Task.countDocuments(filter);
+    .limit(limit)
+    .exec();
+  const totalQuery = Task.countDocuments(filter).exec();
+  const tasks = await tasksQuery;
+  const total = await totalQuery;
 
   return { items: tasks, total: total, page: page, totalPages: Math.ceil(total / limit) || 1 };
 }
@@ -85,18 +90,25 @@ async function countTasks(userId, today) {
 
   const notDeleted = { $ne: true };
 
-  const all = await Task.countDocuments({ user: userId, deleted: notDeleted });
-  const overdue = await Task.countDocuments({
+  // Gửi cả 5 câu đếm cùng lúc (.exec()), sau đó mới await từng kết quả
+  const allQuery = Task.countDocuments({ user: userId, deleted: notDeleted }).exec();
+  const overdueQuery = Task.countDocuments({
     user: userId,
     deleted: notDeleted,
     status: { $ne: "done" },
     dueDate: { $lt: start },
-  });
-  const todayCount = await Task.countDocuments({ user: userId, deleted: notDeleted, dueDate: { $gte: start, $lte: end } });
-  const week = await Task.countDocuments({ user: userId, deleted: notDeleted, dueDate: { $gte: start, $lte: weekEnd } });
-  const trash = await Task.countDocuments({ user: userId, deleted: true });
+  }).exec();
+  const todayQuery = Task.countDocuments({ user: userId, deleted: notDeleted, dueDate: { $gte: start, $lte: end } }).exec();
+  const weekQuery = Task.countDocuments({ user: userId, deleted: notDeleted, dueDate: { $gte: start, $lte: weekEnd } }).exec();
+  const trashQuery = Task.countDocuments({ user: userId, deleted: true }).exec();
 
-  return { all: all, overdue: overdue, today: todayCount, week: week, trash: trash };
+  return {
+    all: await allQuery,
+    overdue: await overdueQuery,
+    today: await todayQuery,
+    week: await weekQuery,
+    trash: await trashQuery,
+  };
 }
 
 module.exports = { getTasks, getTask, createTask, updateTask, deleteTask, restoreTask, destroyTask, countTasks };

@@ -21,8 +21,13 @@ export default function TaskRow({ task, inTrash, onToggle, onEdit, onDelete, onR
   if (overdue) dueClass = "col-due due overdue";
   else if (isToday(task)) dueClass = "col-due due today";
 
+  // Màu cả dòng: xong = nền xám + gạch ngang, quá hạn = viền trái đỏ + nền hồng
+  let rowClass = "task-row";
+  if (done) rowClass = "task-row done";
+  else if (overdue) rowClass = "task-row overdue";
+
   return (
-    <li className={done ? "task-row done" : "task-row"}>
+    <li className={rowClass}>
       <input
         type="checkbox"
         className="checkbox col-check"

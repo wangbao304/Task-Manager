@@ -13,4 +13,7 @@ const taskSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// Index: giúp MongoDB tìm nhanh việc của 1 user theo thùng rác / hạn chót, không phải đọc cả bảng
+taskSchema.index({ user: 1, deleted: 1, dueDate: 1 });
+
 module.exports = mongoose.model("Task", taskSchema);
