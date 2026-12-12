@@ -5,10 +5,11 @@ import Pagination from "../components/Pagination";
 import Sidebar from "../components/Sidebar";
 import TaskForm from "../components/TaskForm";
 import TaskRow from "../components/TaskRow";
+import TodayTasks from "../components/TodayTasks";
 import { DUE_OPTIONS, SORT_OPTIONS, STATUS, VIEWS } from "../constants";
 import { addDays } from "../utils/date";
 
-export default function Tasks({ onLogout }) {
+export default function Tasks({ onLogout, showToday }) {
   // Dữ liệu từ server
   const [tasks, setTasks] = useState([]);
   const [total, setTotal] = useState(0);
@@ -30,6 +31,9 @@ export default function Tasks({ onLogout }) {
   const [showForm, setShowForm] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
   const [error, setError] = useState("");
+
+  // Popup "Việc hôm nay": chỉ hiện khi vừa đăng nhập (tải lại trang thì không hiện)
+  const [showTodayPopup, setShowTodayPopup] = useState(showToday);
 
   // Lấy email người dùng 1 lần khi mở trang
   useEffect(() => {
@@ -280,6 +284,13 @@ export default function Tasks({ onLogout }) {
           />
         </section>
       </main>
+
+      {showTodayPopup && (
+        <TodayTasks
+          onClose={() => setShowTodayPopup(false)}
+          onViewAll={() => { selectView("today"); setShowTodayPopup(false); }}
+        />
+      )}
 
       {showForm && <TaskForm task={editingTask} onSave={saveTask} onClose={() => setShowForm(false)} />}
     </div>

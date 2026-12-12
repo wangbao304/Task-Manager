@@ -180,7 +180,14 @@ input:focus, select:focus, textarea:focus {
   flex-direction: column;
   gap: 12px;
 }
-.auth h2 { font-size: 22px; margin-top: 8px; }
+/* Tiêu đề ở giữa: tên ứng dụng to, bên dưới là "Đăng nhập" / "Đăng ký" */
+.auth-title { text-align: center; margin-bottom: 8px; }
+.auth-title h1 { font-size: 28px; line-height: 36px; color: var(--primary); }
+.auth-title h2 { font-size: 18px; margin-top: 4px; color: var(--text-muted); font-weight: 500; }
+.auth-switch { text-align: center; }
+.forgot-link { align-self: flex-end; font-size: 12px; margin-top: -4px; }
+/* Thông báo thành công (nền xanh lá) */
+.notice { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--success-bg); color: var(--success-text); }
 .auth input { padding: 10px 12px; }
 
 /* ===== Bố cục chính ===== */
@@ -377,6 +384,20 @@ input:focus, select:focus, textarea:focus {
 .modal label { font-size: 12px; font-weight: 500; color: var(--text-muted); margin-top: 4px; }
 .form-row { display: flex; gap: 12px; }
 .form-row > div { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+/* Popup "Việc hôm nay" */
+.today-summary { margin: -8px 0 8px; }
+.today-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-height: 50vh; overflow-y: auto; }
+.today-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.today-item.done { background: var(--surface-low); }
+.today-item.done .task-title { text-decoration: line-through; color: var(--text-muted); }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 
 /* ===== Màn hình vừa (máy tính bảng): sidebar lên trên ===== */

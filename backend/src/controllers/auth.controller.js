@@ -49,4 +49,39 @@ async function getMe(req, res, next) {
   }
 }
 
-module.exports = { register, login, getMe };
+// Quên mật khẩu: gửi mã về email
+// Luôn trả cùng một câu trả lời, dù email có tài khoản hay không
+async function forgotPassword(req, res, next) {
+  try {
+    const body = req.body || {};
+    const email = String(body.email || "").trim().toLowerCase();
+    if (!email || !email.includes("@")) return res.status(400).json({ message: "Email không hợp lệ." });
+
+    await authService.forgotPassword(email);
+    return res.json({ message: "Nếu email đã đăng ký, mã đặt lại mật khẩu đã được gửi." });
+  } catch (e) {
+    return next(e);
+  }
+}
+
+// Đặt lại mật khẩu bằng mã trong email
+async function resetPassword(req, res, next) {
+  try {
+    const body = req.body || {};
+    const email = String(body.email || "").trim().toLowerCase();
+    const code = String(body.code || "").trim();
+    const password = String(body.password || "");
+
+    if (!email || !code || !password) return res.status(400).json({ message: "Vui lòng nhập đủ email, mã và mật khẩu mới." });
+    if (password.length < 6) return res.status(400).json({ message: "Mật khẩu tối thiểu 6 ký tự." });
+
+    const ok = await authService.resetPassword(email, code, password);
+    if (!ok) return res.status(400).json({ message: "Mã không đúng hoặc đã hết hạn." });
+
+    return res.json({ message: "Đổi mật khẩu thành công. Vui lòng đăng nhập lại." });
+  } catch (e) {
+    return next(e);
+  }
+}
+
+module.exports = { register, login, getMe, forgotPassword, resetPassword };
