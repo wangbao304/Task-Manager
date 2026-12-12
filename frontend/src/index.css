@@ -26,9 +26,9 @@
 
 * { box-sizing: border-box; }
 
-/* Luôn chừa sẵn chỗ cho thanh cuộn dọc: trang ngắn (ít việc) hay dài
+/* Luôn hiện thanh cuộn dọc: trang ngắn (ít việc) hay dài
    thì nội dung vẫn đứng yên, không bị xô ngang khi đổi tab */
-html { scrollbar-gutter: stable; }
+html { overflow-y: scroll; }
 
 body {
   margin: 0;
@@ -202,6 +202,7 @@ input:focus, select:focus, textarea:focus {
   display: flex;
   align-items: flex-start;
   gap: 24px;
+  min-height: 100vh; /* cao ít nhất bằng màn hình -> ít việc thì khung danh sách vẫn kéo tới đáy */
 }
 
 /* ----- Sidebar ----- */
@@ -236,7 +237,7 @@ input:focus, select:focus, textarea:focus {
 .text-error { color: var(--error); }
 
 /* ----- Nội dung ----- */
-.main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-self: stretch; }
 
 .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .header h1 { font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.25px; }
@@ -256,7 +257,8 @@ input:focus, select:focus, textarea:focus {
 .user-pill .dot { color: var(--border); }
 .user-pill .btn-link { white-space: nowrap; }
 
-.board { display: flex; flex-direction: column; gap: 20px; }
+/* flex: 1 -> khung danh sách giãn hết phần còn lại của màn hình */
+.board { display: flex; flex-direction: column; gap: 20px; flex: 1; }
 
 /* Tab trạng thái */
 .tabs { display: flex; flex-wrap: wrap; gap: 20px; border-bottom: 1px solid var(--border); }
@@ -362,6 +364,7 @@ input:focus, select:focus, textarea:focus {
 
 /* Phân trang */
 .pagination {
+  margin-top: auto; /* đẩy thanh phân trang xuống đáy khung */
   display: flex;
   flex-wrap: wrap;
   align-items: center;
